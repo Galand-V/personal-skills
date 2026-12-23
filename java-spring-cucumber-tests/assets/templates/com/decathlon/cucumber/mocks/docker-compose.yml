@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  # WireMock for the API under test
+  # Port allocation: 8080 for first API, 8081 for second, etc.
+  wiremock-api:
+    image: wiremock/wiremock:3.3.1
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./{{domain}}/mappings:/home/wiremock/mappings
+    command: ["--global-response-templating", "--verbose"]
+
+  # Internal mock for FedID (always on port 8082)
+  fedid-mock:
+    image: "europe-docker.pkg.dev/decatec-common-21op/instore-docker/login-mock:1.8.0"
+    ports:
+      - '8082:8082'
+      - '0.0.0.0:8082:8082'
+    environment:
+      MOCK_PORT: "8082"
+      MOCK_HOST: "fedid-mock"
+      SECURITY_ISSUER: "http://fedid-mock"
+      LOGIN_PROVIDER: fedid
+    healthcheck:
+      test: ["CMD-SHELL", "wget -O - http://localhost:8082/management/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
