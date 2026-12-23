@@ -10,6 +10,9 @@ metadata:
 
 # Cucumber + Rest Assured Module Generator
 
+For read-only assessments, `test-quality-review` uses this skill's [Java/Spring Cucumber API review criteria](references/review-criteria.md)
+without generating or migrating a test module.
+
 ## Description
 
 This skill generates Spring Boot Cucumber tests based on Gherkin feature files and existing Spring Boot controllers and

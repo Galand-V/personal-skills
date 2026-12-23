@@ -13,6 +13,9 @@ metadata:
 Use the **Playwright MCP server** (`@playwright/mcp`) to give AI agents direct control over a real browser, enabling
 test generation, UI exploration, and automated interactions through natural language.
 
+For read-only assessments, `test-quality-review` uses this skill's [Playwright UI review criteria](references/review-criteria.md)
+without starting browser automation or code generation.
+
 ## Description
 
 The [Playwright MCP server](https://github.com/microsoft/playwright-mcp) is a Model Context Protocol (MCP) server
